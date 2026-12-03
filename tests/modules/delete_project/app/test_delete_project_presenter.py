@@ -10,6 +10,8 @@ class Test_DeleteProjectPresenter:
         project_id = str(existing_project.id)
         expected_title = existing_project.title
         expected_description = existing_project.description
+        expected_associates = existing_project.associates
+        expected_display_image = existing_project.display_image
 
         event = {
             "version": "2.0",
@@ -69,6 +71,8 @@ class Test_DeleteProjectPresenter:
             'project_id': project_id,
             'title': expected_title,
             'description': expected_description,
+            'associates': expected_associates,
+            'display_image': expected_display_image,
             'message': 'the project was deleted successfully'
         }
 

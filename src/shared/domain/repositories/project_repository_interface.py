@@ -7,7 +7,7 @@ from src.shared.domain.entities.project import Project
 
 class IProjectRepository(ABC):
     @abstractmethod
-    def create_project(self, project: Project) -> Project:
+    def create_project(self, new_project: Project) -> Project:
         pass
 
     @abstractmethod
@@ -23,5 +23,5 @@ class IProjectRepository(ABC):
         pass
 
     @abstractmethod
-    def delete_project(self, project_id: uuid.UUID) -> bool:
+    def delete_project(self, project_id: uuid.UUID) -> Project:
         pass

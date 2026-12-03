@@ -88,7 +88,7 @@ class Test_UpdateProjectController:
         response = controller(request=request)
 
         assert response.status_code == 400
-        assert response.body == "Field project_id isn't in the right type.\n Received: int.\n Expected: str"
+        assert response.body == "The field 'project_id' has the wrong type. Received: 'int'. Expected: 'str'."
 
     def test_update_project_controller_wrong_type_new_title(self):
         repo = ProjectRepositoryMock()
@@ -104,7 +104,7 @@ class Test_UpdateProjectController:
         response = controller(request=request)
 
         assert response.status_code == 400
-        assert response.body == "Field new_title isn't in the right type.\n Received: int.\n Expected: str"
+        assert response.body == "The field 'new_title' has the wrong type. Received: 'int'. Expected: 'str'."
 
     def test_update_project_controller_wrong_type_new_description(self):
         repo = ProjectRepositoryMock()
@@ -120,7 +120,7 @@ class Test_UpdateProjectController:
         response = controller(request=request)
 
         assert response.status_code == 400
-        assert response.body == "Field new_description isn't in the right type.\n Received: int.\n Expected: str"
+        assert response.body == "The field 'new_description' has the wrong type. Received: 'int'. Expected: 'str'."
 
     def test_update_project_controller_invalid_project_id_format(self):
         repo = ProjectRepositoryMock()

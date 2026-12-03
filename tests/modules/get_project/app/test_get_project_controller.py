@@ -50,7 +50,7 @@ class Test_GetProjectController:
         response = controller(request=request)
 
         assert response.status_code == 400
-        assert response.body == "Field project_id isn't in the right type."
+        assert response.body == "The field 'project_id' has the wrong type. Received: 'int'. Expected: 'str'."
 
     def test_get_project_contoller_entity_error(self):
         repo = ProjectRepositoryMock()

@@ -106,3 +106,7 @@ class Test_JwtKmsVerifier:
 
         with pytest.raises(JwtVerificationError, match="JWT_SIGN_KEY_ARN"):
             verifier.verify_and_decode(_make_token({"sub": "x"}))
+
+    def test_init_without_kms_client_does_not_create_boto3_client(self):
+        verifier = JwtKmsVerifier(key_arn="arn:aws:kms:sa-east-1:123:key/abc")
+        assert verifier._kms_client is None

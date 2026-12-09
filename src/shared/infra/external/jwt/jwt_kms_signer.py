@@ -19,8 +19,14 @@ class JwtKmsSigner:
         signing_algorithm: str = DEFAULT_SIGNING_ALGORITHM,
     ):
         self.key_arn = key_arn
-        self.kms_client = kms_client or boto3.client("kms")
+        self._kms_client = kms_client
         self.signing_algorithm = signing_algorithm
+
+    @property
+    def kms_client(self) -> Any:
+        if self._kms_client is None:
+            self._kms_client = boto3.client("kms")
+        return self._kms_client
 
     def sign(self, payload: dict) -> str:
         if not self.key_arn:

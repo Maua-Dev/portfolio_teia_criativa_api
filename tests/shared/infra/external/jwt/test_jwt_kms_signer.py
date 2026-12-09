@@ -32,3 +32,7 @@ class Test_JwtKmsSigner:
         assert kms.last_call["KeyId"] == "arn:aws:kms:sa-east-1:123:key/abc"
         assert kms.last_call["SigningAlgorithm"] == "RSASSA_PKCS1_V1_5_SHA_256"
         assert kms.last_call["MessageType"] == "RAW"
+
+    def test_init_without_kms_client_does_not_create_boto3_client(self):
+        signer = JwtKmsSigner(key_arn="arn:aws:kms:sa-east-1:123:key/abc")
+        assert signer._kms_client is None

@@ -1,22 +1,28 @@
 from src.shared.domain.entities.project import Project
 from src.shared.domain.repositories.project_repository_interface import IProjectRepository
 from src.shared.helpers.errors.domain_errors import EntityError
+from src.shared.helpers.auth.authorization import require_admin
+from src.shared.domain.repositories.user_repository_interface import IUserRepository
 import uuid
 from typing import Optional
 
 
 class UpdateProjectUsecase:
-    def __init__(self, repo: IProjectRepository):
+    def __init__(self, repo: IProjectRepository, user_repo: IUserRepository):
         self.repo = repo
-
+        self.user_repo = user_repo
+        
     def __call__(
         self,
+        requester_user_id: uuid.UUID,
         project_id: uuid.UUID,
         new_title: str,
         new_description: str,
         new_associates: Optional[list[uuid.UUID]] = None,
         new_display_image: Optional[str] = None
     ) -> Project:
+
+        require_admin(self.user_repo, requester_user_id)
 
         if type(project_id) != uuid.UUID:
             raise EntityError("project_id")

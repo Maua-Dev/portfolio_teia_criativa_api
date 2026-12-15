@@ -1,8 +1,8 @@
 """Convenções de chaves Dynamo (tabela base).
 
 Tabela base:
-  pk = USER | PROJECT
-  sk = USER#<uuid> | PROJECT#<uuid>
+  pk = USER | PROJECT | MEMBER
+  sk = USER#<uuid> | PROJECT#<uuid> | MEMBER#<uuid>
 """
 
 from enum import Enum
@@ -22,6 +22,7 @@ STORAGE_KEY_ATTRS = (
 class EntityKind(str, Enum):
     USER = "USER"
     PROJECT = "PROJECT"
+    MEMBER = "MEMBER"
 
 
 def partition_key(kind: EntityKind) -> str:
